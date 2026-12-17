@@ -150,10 +150,10 @@ export default async function Home() {
         title: tProjects("ecommerceApi.title"),
         description: tProjects("ecommerceApi.description"),
         highlights: [
-          tProjects("ecommerceApi.highlights.management"),
-          tProjects("ecommerceApi.highlights.orders"),
+          tProjects("ecommerceApi.highlights.architecture"),
           tProjects("ecommerceApi.highlights.authentication"),
-          tProjects("ecommerceApi.highlights.documentation"),
+          tProjects("ecommerceApi.highlights.orders"),
+          tProjects("ecommerceApi.highlights.consistency"),
         ],
       },
     },

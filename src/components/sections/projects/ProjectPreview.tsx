@@ -330,13 +330,6 @@ function ApiPreview({
             >
               <div>{"{"}</div>
               <div className="pl-3">
-                <span style={{ color: "var(--accent)" }}>&quot;userId&quot;</span>:{" "}
-                <span style={{ color: "var(--foreground)" }}>
-                  &quot;usr_9b2e1f&quot;
-                </span>
-                ,
-              </div>
-              <div className="pl-3">
                 <span style={{ color: "var(--accent)" }}>&quot;items&quot;</span>: [
               </div>
               <div className="pl-6">

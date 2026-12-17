@@ -163,7 +163,7 @@
     "section": {
       "eyebrow": "PROJECTS",
       "title": "Featured projects",
-      "count": "02 FULL-STACK & API PROJECTS",
+      "count": "02 PROJECTS",
       "note": "REAL IMPLEMENTATIONS",
       "technologies": "Technologies"
     },
@@ -240,12 +240,12 @@
       "category": "REST BACKEND API",
       "type": "NESTJS + POSTGRESQL",
       "title": "E-commerce API",
-      "description": "A REST API for managing users, categories, products, and orders.",
+      "description": "REST API for catalog and order management, featuring JWT authentication and role-based access control.",
       "highlights": {
-        "management": "Create, retrieve, update, and delete users, categories, and products.",
-        "orders": "Create and retrieve orders, with stock updates and cancellation.",
-        "authentication": "JWT authentication and data validation with Zod.",
-        "documentation": "Interactive documentation with OpenAPI and Scalar."
+        "architecture": "Domain-based modules with separated responsibilities.",
+        "authentication": "JWT, global Guards, and distinct CUSTOMER and ADMIN permissions.",
+        "orders": "Order creation and cancellation with stock updates.",
+        "consistency": "Transactions and conditional updates protect stock integrity."
       },
       "preview": {
         "routeListLabel": "EXISTING ROUTES",

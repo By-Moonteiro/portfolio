@@ -163,7 +163,7 @@
     "section": {
       "eyebrow": "PROJETOS",
       "title": "Projetos em destaque",
-      "count": "02 PROJETOS FULL-STACK E API",
+      "count": "02 PROJETOS",
       "note": "IMPLEMENTAÇÕES REAIS",
       "technologies": "Tecnologias"
     },
@@ -240,12 +240,12 @@
       "category": "API REST BACKEND",
       "type": "NESTJS + POSTGRESQL",
       "title": "E-commerce API",
-      "description": "API REST para gerenciamento de usuários, categorias, produtos e pedidos.",
+      "description": "API REST para gerenciamento de catálogo e pedidos, com autenticação JWT e controle de acesso baseado em papéis.",
       "highlights": {
-        "management": "Operações de criação, consulta, atualização e remoção para usuários, categorias e produtos.",
-        "orders": "Criação e consulta de pedidos, com atualização de estoque e cancelamento.",
-        "authentication": "Autenticação JWT e validação de dados com Zod.",
-        "documentation": "Documentação interativa com OpenAPI e Scalar."
+        "architecture": "Organização modular por domínios e separação de responsabilidades.",
+        "authentication": "JWT, Guards globais e permissões distintas para CUSTOMER e ADMIN.",
+        "orders": "Criação e cancelamento de pedidos com atualização do estoque.",
+        "consistency": "Transações e atualizações condicionais protegem a integridade do estoque."
       },
       "preview": {
         "routeListLabel": "ROTAS EXISTENTES",

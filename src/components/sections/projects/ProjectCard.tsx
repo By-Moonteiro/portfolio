@@ -37,6 +37,10 @@ export default function ProjectCard({
   const informationOrder = index % 2 === 0 ? "lg:order-1" : "lg:order-2";
   const identityOrder = index % 2 === 0 ? "order-2" : "order-1";
   const statusOrder = index % 2 === 0 ? "order-1" : "order-2";
+  const visibleHighlights =
+    project.slug === "ecommerce"
+      ? project.highlights
+      : project.highlights.slice(0, 3);
 
   return (
     <motion.article
@@ -136,7 +140,7 @@ export default function ProjectCard({
           </div>
 
           <ul className="flex flex-col gap-2 text-sm leading-relaxed">
-            {project.highlights.slice(0, 3).map((highlight) => (
+            {visibleHighlights.map((highlight) => (
               <li
                 key={highlight}
                 className="flex min-w-0 items-start gap-2.5"
