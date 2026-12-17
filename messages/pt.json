@@ -1,8 +1,8 @@
 {
   "hero": {
     "title": "Moonteiro",
-    "role": "Desenvolvedor Backend & Full Stack",
-    "description": "Desenvolvo aplicações web integrando interfaces, APIs e bancos de dados, com maior familiaridade em backend e atenção à organização e qualidade do código.",
+    "role": "Desenvolvedor Backend Node.js",
+    "description": "Desenvolvedor de software com foco em Node.js e TypeScript. Tenho interesse em arquitetura de aplicações, APIs REST, modelagem de dados e regras de negócio, buscando aplicar esses conhecimentos na construção de soluções bem estruturadas e confiáveis.",
     "downloadCV": "Baixar CV",
     "viewProjects": "Ver Projetos"
   },
