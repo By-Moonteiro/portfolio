@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { motion, easeOut } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -13,22 +13,24 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.5, ease: easeOut, delay },
 });
 
-const stack = [
-  "NestJS",
-  "TypeScript",
-  "PostgreSQL",
-  "Prisma",
-  "Fastify",
-  "Zod",
-  "Argon2",
-  "JWT",
-  "Docker Compose",
-  "pnpm",
+const stackGroups = [
+  { label: "stack.api", items: ["NestJS", "TypeScript", "Fastify"] },
+  { label: "stack.data", items: ["PostgreSQL", "Prisma", "Zod"] },
+  { label: "stack.security", items: ["JWT Access Token", "Argon2"] },
+  {
+    label: "stack.tooling",
+    items: ["Swagger", "Scalar", "Vitest", "Docker Compose", "pnpm"],
+  },
 ];
+
+const docsUrl = "https://e-commerce-backend-782l.onrender.com/docs";
 
 export default function EcommerceProjectPage() {
   const t = useTranslations("ecommerce");
-  const featureItems = t.raw("featureItems") as string[];
+  const securityItems = t.raw("securityItems") as string[];
+  const orderItems = t.raw("orderItems") as string[];
+  const consistencyItems = t.raw("consistencyItems") as string[];
+  const qualityItems = t.raw("qualityItems") as string[];
   const endpointGroups = t.raw("endpointGroups") as {
     name: string;
     routes: string;
@@ -102,47 +104,69 @@ export default function EcommerceProjectPage() {
             {t("description")}
           </motion.p>
 
-          <motion.div {...fadeUp(0.6)} className="flex flex-wrap gap-2">
-            {stack.map((tech) => (
-              <span
-                key={tech}
-                className="font-mono text-xs px-2 py-0.5 rounded-sm"
-                style={{
-                  color: "#c4b5fd",
-                  border: "1px solid rgba(167,139,250,0.4)",
-                  boxShadow: "0 0 6px rgba(167,139,250,0.15)",
-                }}
-              >
-                {tech}
-              </span>
+          <motion.div {...fadeUp(0.6)} className="flex flex-col gap-3">
+            {stackGroups.map((group) => (
+              <div key={group.label} className="flex items-start gap-3">
+                <span
+                  className="w-28 shrink-0 pt-1 font-mono text-[10px] uppercase"
+                  style={{ color: "var(--foreground-muted)" }}
+                >
+                  {t(group.label)}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-xs px-2 py-0.5 rounded-sm"
+                      style={{
+                        color: "#c4b5fd",
+                        border: "1px solid rgba(167,139,250,0.4)",
+                        boxShadow: "0 0 6px rgba(167,139,250,0.15)",
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </motion.div>
         </div>
 
         <Divider />
-        <Section title={t("problem")}>
+        <Section title={t("overview")}>
           <p
             className="text-sm leading-relaxed"
             style={{ color: "var(--foreground-muted)" }}
           >
-            {t("problemDesc")}
+            {t("overviewDesc")}
           </p>
         </Section>
 
         <Divider />
-        <Section title={t("what")}>
+        <Section title={t("architecture")}>
           <p
             className="text-sm leading-relaxed"
             style={{ color: "var(--foreground-muted)" }}
           >
-            {t("whatDesc")}
+            {t("architectureDesc")}
           </p>
+          <div
+            className="mt-4 p-4 rounded-sm font-mono text-xs leading-relaxed overflow-x-auto"
+            style={{
+              backgroundColor: "rgba(167,139,250,0.05)",
+              border: "1px solid rgba(167,139,250,0.2)",
+              color: "#c4b5fd",
+            }}
+          >
+            {t("flow")}
+          </div>
         </Section>
 
         <Divider />
-        <Section title={t("features")}>
+        <Section title={t("authentication")}>
           <ul className="flex flex-col gap-3">
-            {featureItems.map((item) => (
+            {securityItems.map((item) => (
               <li
                 key={item}
                 className="flex items-start gap-2 text-sm leading-relaxed"
@@ -191,47 +215,55 @@ export default function EcommerceProjectPage() {
         </Section>
 
         <Divider />
-        <Section title={t("rules")}>
-          <p
-            className="text-sm leading-relaxed"
-            style={{ color: "var(--foreground-muted)" }}
-          >
-            {t("rulesDesc")}
-          </p>
+        <Section title={t("orders")}>
+          <ul className="flex flex-col gap-3">
+            {orderItems.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2 text-sm leading-relaxed"
+                style={{ color: "var(--foreground-muted)" }}
+              >
+                <span style={{ color: "var(--accent)" }}>▸</span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Divider />
-        <Section title={t("architecture")}>
-          <p
-            className="text-sm leading-relaxed"
-            style={{ color: "var(--foreground-muted)" }}
-          >
-            {t("architectureDesc")}
-          </p>
-          <div
-            className="mt-4 p-4 rounded-sm font-mono text-xs leading-relaxed overflow-x-auto"
-            style={{
-              backgroundColor: "rgba(167,139,250,0.05)",
-              border: "1px solid rgba(167,139,250,0.2)",
-              color: "#c4b5fd",
-            }}
-          >
-            {t("flow")}
-          </div>
+        <Section title={t("consistency")}>
+          <ul className="flex flex-col gap-3">
+            {consistencyItems.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2 text-sm leading-relaxed"
+                style={{ color: "var(--foreground-muted)" }}
+              >
+                <span style={{ color: "var(--accent)" }}>▸</span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Divider />
-        <Section title={t("limitations")}>
-          <p
-            className="text-sm leading-relaxed"
-            style={{ color: "var(--foreground-muted)" }}
-          >
-            {t("limitationsDesc")}
-          </p>
+        <Section title={t("quality")}>
+          <ul className="flex flex-col gap-3">
+            {qualityItems.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2 text-sm leading-relaxed"
+                style={{ color: "var(--foreground-muted)" }}
+              >
+                <span style={{ color: "var(--accent)" }}>▸</span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Divider />
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/"
             className="flex items-center gap-2 font-mono text-xs"
@@ -240,16 +272,28 @@ export default function EcommerceProjectPage() {
             <ArrowLeft size={13} />
             {t("back")}
           </Link>
-          <a
-            href="https://github.com/By-Moonteiro/e-commerce-api"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 font-mono text-xs"
-            style={{ color: "var(--foreground-muted)" }}
-          >
-            <FaGithub size={13} />
-            {t("repo")}
-          </a>
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={docsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 font-mono text-xs transition-colors duration-200"
+              style={{ color: "var(--foreground-muted)" }}
+            >
+              <BookOpen size={13} />
+              {t("docs")}
+            </a>
+            <a
+              href="https://github.com/By-Moonteiro/e-commerce-api"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 font-mono text-xs transition-colors duration-200"
+              style={{ color: "var(--foreground-muted)" }}
+            >
+              <FaGithub size={13} />
+              {t("repo")}
+            </a>
+          </div>
         </div>
       </div>
     </main>

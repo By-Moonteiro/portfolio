@@ -277,55 +277,71 @@
   "ecommerce": {
     "back": "voltar ao portfólio",
     "status": "Concluído",
-    "description": "API REST de e-commerce desenvolvida como projeto de estudo e portfólio, com foco em organização backend, validação de dados e persistência relacional.",
+    "description": "API backend para um fluxo de compra que conecta perfis, catálogo e pedidos, aplicando autenticação, autorização e regras de estoque no servidor.",
     "repo": "Repositório",
     "docs": "Documentação da API",
-    "problem": "O problema",
-    "problemDesc": "Um fluxo de e-commerce precisa manter usuários, catálogo, pedidos e estoque consistentes. Esta API reúne essas operações em endpoints organizados e aplica as regras principais no servidor, evitando confiar em valores enviados pelo cliente.",
-    "what": "O que é",
-    "whatDesc": "Uma API REST construída com NestJS e Fastify, usando PostgreSQL para persistência e Prisma para acesso aos dados. Os módulos são separados por domínio e os serviços dependem de contratos de repositório, mantendo a lógica de negócio separada da implementação de persistência.",
-    "features": "Funcionalidades",
-    "featureItems": [
-      "CRUD de usuários, categorias e produtos",
-      "Filtro de produtos por categoria e parte do nome",
-      "Criação e consulta de pedidos, com filtro opcional por usuário",
-      "Cálculo do total no servidor e registro do preço unitário no momento da compra",
-      "Baixa de estoque na criação do pedido e reposição no cancelamento",
-      "Validação de dados e variáveis de ambiente com Zod",
-      "Autenticação com JWT Access Token, proteção global das rotas por AuthGuard e definição explícita de rotas públicas",
-      "Hash de senhas com Argon2 e tratamento global de exceções"
-    ],
+    "stack": {
+      "api": "API",
+      "data": "Dados",
+      "security": "Segurança",
+      "tooling": "Qualidade e ferramentas"
+    },
+    "overview": "Visão geral",
+    "overviewDesc": "Projeto de estudo backend que modela o fluxo essencial de uma loja: cadastro e perfil próprio, organização de produtos e categorias e criação de pedidos vinculados à conta autenticada. As regras de negócio ficam no servidor, sem confiar em identificadores ou valores enviados pelo cliente.",
     "architecture": "Arquitetura",
-    "architectureDesc": "A aplicação é organizada em módulos de domínio e utiliza o padrão Repository para separar os serviços da persistência. As operações de pedido utilizam transações para manter pedido e estoque consistentes.",
-    "flow": "Controller → Service → Abstract Repository → Prisma Repository → PostgreSQL",
-    "limitations": "Escopo atual",
-    "limitationsDesc": "A autenticação utiliza JWT Access Token. Não há implementação de Refresh Token nem controle de acesso baseado em papéis ou permissões (autorização).",
+    "architectureDesc": "Módulos de usuários, categorias, produtos e pedidos separam o domínio. Controllers recebem HTTP, Services aplicam regras de negócio e dependem de contratos Repository injetados pelo NestJS; implementações Prisma encapsulam o acesso ao banco via PrismaService.",
+    "flow": "HTTP → Controller → Service → Contrato Repository → Prisma Repository → PrismaService → PostgreSQL",
+    "authentication": "Autenticação e autorização",
+    "securityItems": [
+      "O login verifica senhas com Argon2 e emite JWT Access Token; não há Refresh Token.",
+      "AuthGuard e RolesGuard são registrados globalmente. POST /users e POST /auth/login são públicos; as demais rotas exigem token válido.",
+      "CUSTOMER é o papel padrão; ADMIN recebe permissões administrativas. A leitura do catálogo exige autenticação, mas não papel ADMIN.",
+      "Criar, editar e remover produtos ou categorias exige ADMIN. Cada pessoa gerencia apenas o próprio perfil e acessa apenas os próprios pedidos."
+    ],
     "endpoints": "Endpoints principais",
-    "endpointsDesc": "Principais operações disponíveis na API, agrupadas por recurso. Consulte a documentação interativa para ver os parâmetros e os formatos de resposta.",
+    "endpointsDesc": "Cadastro e login são públicos; os demais endpoints exigem Bearer Access Token. Consultas de catálogo aceitam qualquer papel autenticado; alterações são administrativas.",
     "endpointGroups": [
       {
         "name": "Autenticação",
-        "routes": "POST /auth/login"
+        "routes": "POST /auth/login (público)"
       },
       {
-        "name": "Usuários",
-        "routes": "POST /users · GET /users · GET /users/:id · PUT /users/:id · DELETE /users/:id"
+        "name": "Cadastro e perfil",
+        "routes": "POST /users (público) · GET /users/me · PUT /users/me · DELETE /users/me"
       },
       {
         "name": "Categorias",
-        "routes": "POST /categories · GET /categories · GET /categories/:id · PATCH /categories/:id · DELETE /categories/:id"
+        "routes": "GET /categories · GET /categories/:id (JWT) · POST /categories · PATCH /categories/:id · DELETE /categories/:id (ADMIN)"
       },
       {
         "name": "Produtos",
-        "routes": "POST /products · GET /products · GET /products/:id · PATCH /products/:id · DELETE /products/:id"
+        "routes": "GET /products · GET /products/:id (JWT) · POST /products · PATCH /products/:id · DELETE /products/:id (ADMIN)"
       },
       {
         "name": "Pedidos",
-        "routes": "POST /orders · GET /orders · GET /orders/:id · PATCH /orders/:id/cancel"
+        "routes": "POST /orders · GET /orders · GET /orders/:id · PATCH /orders/:id/cancel (JWT; próprios pedidos)"
       }
     ],
-    "rules": "Regras de negócio",
-    "rulesDesc": "Os pedidos são calculados no servidor, preservam o preço unitário no momento da compra e atualizam o estoque dentro de transações. O cancelamento só repõe o estoque quando o pedido é efetivamente cancelado, evitando reposições duplicadas."
+    "orders": "Pedidos e regras de negócio",
+    "orderItems": [
+      "POST /orders recebe itens com productId e quantity. O userId vem do token autenticado, não do corpo.",
+      "A API busca os preços atuais, calcula o total e grava o preço unitário aplicado em cada item.",
+      "Listagem e consulta são restritas ao proprietário. O cancelamento também exige que o pedido seja próprio e esteja PENDING."
+    ],
+    "consistency": "Estoque e consistência",
+    "consistencyItems": [
+      "Criação e cancelamento executam as alterações de pedido e estoque em transações Prisma.",
+      "A baixa é condicional e atômica: só decrementa quando o estoque disponível cobre a quantidade. Falha de estoque interrompe a transação e desfaz as alterações parciais.",
+      "O cancelamento atualiza somente um pedido próprio PENDING e repõe o estoque na mesma transação; uma segunda tentativa não devolve unidades novamente."
+    ],
+    "quality": "Qualidade e documentação",
+    "qualityItems": [
+      "16 testes unitários com Vitest; a cobertura é parcial.",
+      "GitHub Actions verifica formatação, lint, tipos, testes e build em pushes e pull requests para main.",
+      "Docker Compose sobe o PostgreSQL para desenvolvimento local.",
+      "Rate limiting: até 100 requisições por minuto na API e 5 no login; os contadores ficam em memória e não são compartilhados entre instâncias.",
+      "Documentação OpenAPI/Swagger com interface Scalar disponível em /docs."
+    ]
   },
   "bookshelf": {
     "back": "voltar ao portfólio",
