@@ -52,10 +52,10 @@
     "title": "SKILLS",
     "hint": "arraste para girar",
     "categories": {
-      "backend": "Backend",
+      "backend": "Backend & APIs",
       "frontend": "Frontend",
-      "infra": "Infra e deploy",
-      "tools": "Ferramentas"
+      "data": "Dados & ORM",
+      "infra": "Infra & Qualidade"
     }
   },
   "experience": {

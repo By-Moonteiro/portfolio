@@ -53,8 +53,14 @@ export default function Skills({ title, hint, categories }: SkillsProps) {
                 key={group.key}
                 className="flex flex-col gap-3 p-4 rounded-sm"
                 style={{
-                  border: "1px solid var(--border)",
-                  backgroundColor: "rgba(255,255,255,0.02)",
+                  border:
+                    group.key === "backend"
+                      ? "1px solid rgba(167,139,250,0.32)"
+                      : "1px solid var(--border)",
+                  backgroundColor:
+                    group.key === "backend"
+                      ? "rgba(167,139,250,0.045)"
+                      : "rgba(255,255,255,0.02)",
                 }}
               >
                 <span

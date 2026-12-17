@@ -233,8 +233,8 @@ export default async function Home() {
         categories={{
           backend: tSkills("categories.backend"),
           frontend: tSkills("categories.frontend"),
+          data: tSkills("categories.data"),
           infra: tSkills("categories.infra"),
-          tools: tSkills("categories.tools"),
         }}
       />
       <About
