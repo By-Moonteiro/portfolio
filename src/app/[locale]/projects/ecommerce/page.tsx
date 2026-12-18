@@ -15,8 +15,8 @@ export async function generateMetadata({
   const canonical = getPathname({ locale: typedLocale, href: projectPath });
 
   return {
-    title: "E-commerce API",
-    description: t("description"),
+    title: { absolute: t("metaTitle") },
+    description: t("metaDescription"),
     alternates: {
       canonical,
       languages: {
@@ -29,9 +29,15 @@ export async function generateMetadata({
       url: canonical,
       siteName: "Moonteiro",
       locale: typedLocale === "pt" ? "pt_BR" : "en_US",
-      title: "E-commerce API",
-      description: t("description"),
+      title: t("metaTitle"),
+      description: t("metaDescription"),
       images: [{ url: "/preview/cover.png", width: 1878, height: 909 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: ["/preview/cover.png"],
     },
   };
 }

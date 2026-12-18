@@ -3,6 +3,8 @@
     "title": "Moonteiro",
     "role": "Node.js Backend Engineer",
     "description": "Software developer focused on Node.js and TypeScript. Interested in application architecture, REST APIs, data modeling, and business rules, applying this knowledge to build well-structured and reliable solutions.",
+    "metaTitle": "Moonteiro | Backend Developer with Node.js and NestJS",
+    "metaDescription": "Backend developer focused on Node.js, TypeScript, and NestJS. Explore projects involving REST APIs, application architecture, and business rules.",
     "downloadCV": "Download CV",
     "viewProjects": "View Projects"
   },
@@ -278,6 +280,8 @@
   "ecommerce": {
     "back": "back to portfolio",
     "status": "Completed",
+    "metaTitle": "E-commerce Backend API with NestJS | Moonteiro",
+    "metaDescription": "Backend REST API for catalog and order management, with JWT authentication, role-based access control, and server-side stock rules.",
     "description": "Backend API for a purchasing workflow that connects profiles, catalog, and orders, enforcing authentication, authorization, and stock rules on the server.",
     "repo": "Repository",
     "docs": "API documentation",

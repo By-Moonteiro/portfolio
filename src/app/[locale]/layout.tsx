@@ -29,14 +29,16 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "hero" });
   const typedLocale = locale as (typeof routing.locales)[number];
   const homePath = getPathname({ locale: typedLocale, href: "/" });
+  const title = t("metaTitle");
+  const description = t("metaDescription");
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `Moonteiro | ${t("role")}`,
+      default: title,
       template: "%s | Moonteiro",
     },
-    description: t("description"),
+    description,
     alternates: {
       canonical: homePath,
       languages: {
@@ -50,11 +52,16 @@ export async function generateMetadata({
       url: homePath,
       siteName: "Moonteiro",
       locale: locale === "pt" ? "pt_BR" : "en_US",
-      title: `Moonteiro | ${t("role")}`,
-      description: t("description"),
+      title,
+      description,
       images: [{ url: "/preview/cover.png", width: 1878, height: 909 }],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/preview/cover.png"],
+    },
     verification: { google: "WWalqW_HEzZYOkyQQpoTmjfwLTYXKmKC5iLHSD2FJMA" },
   };
 }
@@ -99,7 +106,7 @@ export default async function RootLayout({
                     "By-Moonteiro",
                   ],
                   email: "mailto:wagner@moonteiro.com.br",
-                  jobTitle: "Backend & Full Stack Developer",
+                  jobTitle: locale === "pt" ? "Desenvolvedor Backend" : "Backend Developer",
                   url: SITE_URL,
                   knowsAbout: [
                     "Typescript",
@@ -123,7 +130,7 @@ export default async function RootLayout({
                   "@type": "WebSite",
                   "@id": `${SITE_URL}/#website`,
                   name: "Moonteiro",
-                  alterName: ["Moonteiro Portfolio", "Moonteiro Dev"],
+                  alternateName: ["Moonteiro Portfolio", "Moonteiro Dev"],
                   url: `${SITE_URL}/`,
                   publisher: {
                     "@id": `${SITE_URL}/#person`,
