@@ -311,8 +311,8 @@ function ApiPreview({
           ))}
       </div>
 
-      <div className="flex flex-col gap-3 p-3 font-mono sm:p-4">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="flex flex-1 flex-col gap-3 p-3 font-mono sm:p-4">
+        <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-1">
             <span
               className="text-[9px] tracking-wider uppercase sm:text-[10px]"
@@ -391,7 +391,7 @@ function ApiPreview({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 pt-0.5 font-mono text-[9px] sm:text-[11px]">
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-0.5 font-mono text-[9px] sm:text-[11px]">
           <div
             className="flex min-w-0 items-center justify-between gap-1 p-2"
             style={{ backgroundColor: "rgba(255,255,255,0.03)" }}
