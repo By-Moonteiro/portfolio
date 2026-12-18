@@ -41,11 +41,12 @@
   "contact": {
     "title": "CONTATO",
     "heading": "Vamos construir algo juntos.",
-    "subheading": "Busco minha primeira oportunidade em desenvolvimento Full Stack. Tenho maior familiaridade com backend e quero contribuir na construção de aplicações completas, colaborar com equipes e continuar evoluindo profissionalmente.",
+    "subheading": "Busco minha primeira oportunidade em desenvolvimento Backend. Tenho direcionado meus estudos e projetos à construção de APIs e aplicações backend, enquanto amplio meus conhecimentos em outras áreas do desenvolvimento de software. Quero contribuir com equipes e continuar evoluindo profissionalmente.",
     "availability": "Aberto a oportunidades · estágio / júnior",
     "copyEmail": "Copiar e-mail",
     "emailCopied": "E-mail copiado",
     "emailCopyFailed": "Falha ao copiar",
+    "sendEmail": "Enviar e-mail",
     "downloadCV": "Baixar currículo"
   },
   "skills": {

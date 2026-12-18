@@ -1,7 +1,7 @@
 "use client";
 
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { Copy, Download, Mail } from "lucide-react";
+import { Copy, Download, Mail, Send } from "lucide-react";
 import { motion, easeOut } from "framer-motion";
 import { useState } from "react";
 
@@ -13,6 +13,7 @@ interface ContactProps {
   copyEmail: string;
   emailCopied: string;
   emailCopyFailed: string;
+  sendEmail: string;
   downloadCV: string;
 }
 
@@ -26,6 +27,7 @@ export default function Contact({
   copyEmail,
   emailCopied,
   emailCopyFailed,
+  sendEmail,
   downloadCV,
 }: ContactProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
@@ -133,8 +135,9 @@ export default function Contact({
             </motion.p>
 
             <div className="flex max-w-xl flex-col gap-2 pt-2 sm:flex-row sm:items-stretch">
-              <motion.a
-                href={`mailto:${emailAddress}`}
+              <motion.button
+                type="button"
+                onClick={handleCopyEmail}
                 variants={{
                   hidden: { opacity: 0, y: 12 },
                   visible: {
@@ -143,21 +146,30 @@ export default function Contact({
                     transition: { duration: 0.45, ease: easeOut },
                   },
                 }}
-                className="group grid min-h-12 min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-sm border border-border bg-black/30 px-4 py-3 font-mono text-xs text-foreground transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:text-sm"
+                className="group grid min-h-12 min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-sm border border-border bg-black/30 px-4 py-3 text-left font-mono text-xs text-foreground transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:text-sm"
               >
                 <Mail
                   aria-hidden="true"
                   className="row-span-2 size-4 shrink-0 text-accent sm:row-span-1"
                 />
                 <span className="min-w-0 break-all">{emailAddress}</span>
-                <span className="col-start-2 text-right font-mono text-[10px] uppercase tracking-wide text-foreground-muted sm:col-start-3">
-                  E-MAIL DIRETO
+                <span
+                  aria-live="polite"
+                  className="col-start-2 flex items-center justify-end gap-1.5 text-right font-mono text-[10px] uppercase tracking-wide text-foreground-muted sm:col-start-3"
+                >
+                  <Copy aria-hidden="true" className="size-3 shrink-0" />
+                  <span>
+                    {copyState === "copied"
+                      ? emailCopied
+                      : copyState === "failed"
+                        ? emailCopyFailed
+                        : copyEmail}
+                  </span>
                 </span>
-              </motion.a>
+              </motion.button>
 
-              <motion.button
-                type="button"
-                onClick={handleCopyEmail}
+              <motion.a
+                href={`mailto:${emailAddress}`}
                 variants={{
                   hidden: { opacity: 0, y: 12 },
                   visible: {
@@ -171,15 +183,9 @@ export default function Contact({
                   borderColor: "var(--accent)",
                 }}
               >
-                <Copy aria-hidden="true" className="size-4" />
-                <span aria-live="polite">
-                  {copyState === "copied"
-                    ? emailCopied
-                    : copyState === "failed"
-                      ? emailCopyFailed
-                      : copyEmail}
-                </span>
-              </motion.button>
+                <Send aria-hidden="true" className="size-4" />
+                <span>{sendEmail}</span>
+              </motion.a>
             </div>
 
             <div

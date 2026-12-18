@@ -280,6 +280,7 @@ export default async function Home() {
         copyEmail={tContact("copyEmail")}
         emailCopied={tContact("emailCopied")}
         emailCopyFailed={tContact("emailCopyFailed")}
+        sendEmail={tContact("sendEmail")}
         downloadCV={tContact("downloadCV")}
       />
       <Footer />
