@@ -13,28 +13,28 @@
     },
     "objective": {
       "label": "OBJETIVO PROFISSIONAL",
-      "body": "Busco oportunidades de estágio ou nível júnior em desenvolvimento Backend ou Full Stack. Tenho maior familiaridade com backend e quero contribuir na construção de aplicações completas, colaborar com equipes e continuar evoluindo profissionalmente."
+      "body": "Busco minha primeira oportunidade de estágio ou nível júnior em desenvolvimento Backend. Tenho direcionado meus estudos e projetos à construção de APIs e aplicações backend, buscando aprofundar meus conhecimentos em arquitetura de software, regras de negócio e engenharia de software."
     },
     "profile": {
       "education": "Formação: Engenharia de Software · UNINTER",
-      "languages": "Idiomas: Português (Nativo), Inglês (Básico)",
-      "focus": "Foco: Desenvolvimento de aplicações completas e evolução contínua"
+      "languages": "Idiomas: Português (Nativo), Inglês (A2)",
+      "focus": "Foco: Desenvolvimento Backend e aprofundamento contínuo em engenharia de software"
     },
     "pillars": {
       "modularArchitecture": {
-        "tag": "ESTRUTURA DO CÓDIGO",
-        "title": "Arquitetura Modular",
-        "description": "Busco organizar aplicações em módulos e separar responsabilidades entre as camadas, utilizando estruturas que facilitem a manutenção e a compreensão do código."
+        "tag": "ESTRUTURA DA APLICAÇÃO",
+        "title": "Arquitetura e Organização",
+        "description": "Busco organizar aplicações de forma clara, separando responsabilidades e utilizando módulos para facilitar a compreensão e a manutenção do código."
       },
-      "fullStackDevelopment": {
-        "tag": "INTEGRAÇÃO FULL STACK",
-        "title": "Desenvolvimento Full Stack",
-        "description": "Desenvolvo projetos que conectam interfaces, APIs e bancos de dados relacionais, buscando compreender e integrar as diferentes partes de uma aplicação."
+      "businessRulesAndData": {
+        "tag": "LÓGICA E PERSISTÊNCIA",
+        "title": "Regras de Negócio e Dados",
+        "description": "Procuro compreender os problemas do domínio e desenvolver regras de negócio que atendam às necessidades da aplicação, considerando a modelagem dos dados e a consistência das operações."
       },
       "codeQuality": {
         "tag": "CONFIABILIDADE",
-        "title": "Qualidade de Código",
-        "description": "Tenho aplicado tipagem forte, validação de dados e tratamento de erros nos meus projetos, buscando código mais consistente, previsível e fácil de testar."
+        "title": "Qualidade e Confiabilidade",
+        "description": "Busco desenvolver aplicações mais confiáveis por meio de validações, tratamento adequado de erros e testes, aprimorando essas práticas conforme avanço nos projetos."
       }
     }
   },

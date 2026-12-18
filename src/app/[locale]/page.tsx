@@ -258,10 +258,10 @@ export default async function Home() {
               title: tAbout("pillars.modularArchitecture.title"),
               description: tAbout("pillars.modularArchitecture.description"),
             },
-            fullStackDevelopment: {
-              tag: tAbout("pillars.fullStackDevelopment.tag"),
-              title: tAbout("pillars.fullStackDevelopment.title"),
-              description: tAbout("pillars.fullStackDevelopment.description"),
+            businessRulesAndData: {
+              tag: tAbout("pillars.businessRulesAndData.tag"),
+              title: tAbout("pillars.businessRulesAndData.title"),
+              description: tAbout("pillars.businessRulesAndData.description"),
             },
             codeQuality: {
               tag: tAbout("pillars.codeQuality.tag"),

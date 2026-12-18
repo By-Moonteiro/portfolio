@@ -13,28 +13,28 @@
     },
     "objective": {
       "label": "PROFESSIONAL OBJECTIVE",
-      "body": "I am seeking internship or junior opportunities in Backend or Full-Stack development. I am more familiar with backend and want to contribute to building complete applications, collaborate with teams, and continue growing professionally."
+      "body": "I am seeking my first internship or junior-level opportunity focused on backend development. Through my studies and projects, I have been building APIs and backend applications while deepening my knowledge of software architecture, business rules, and software engineering."
     },
     "profile": {
       "education": "Education: Software Engineering · UNINTER",
-      "languages": "Languages: Portuguese (Native), English (Basic)",
-      "focus": "Focus: Building complete applications and continuing to grow"
+      "languages": "Languages: Portuguese (Native), English (A2)",
+      "focus": "Focus: Backend development and continuous growth in software engineering"
     },
     "pillars": {
       "modularArchitecture": {
-        "tag": "CODE STRUCTURE",
-        "title": "Modular Architecture",
-        "description": "I aim to organize applications into modules and separate responsibilities across layers, using structures that make the code easier to maintain and understand."
+        "tag": "APPLICATION STRUCTURE",
+        "title": "Architecture and Organization",
+        "description": "I aim to organize applications clearly, separating responsibilities and using modules to make the code easier to understand and maintain."
       },
-      "fullStackDevelopment": {
-        "tag": "FULL-STACK INTEGRATION",
-        "title": "Full-Stack Development",
-        "description": "I build projects that connect interfaces, APIs, and relational databases, seeking to understand and integrate the different parts of an application."
+      "businessRulesAndData": {
+        "tag": "LOGIC AND PERSISTENCE",
+        "title": "Business Rules and Data",
+        "description": "I seek to understand domain problems and develop business rules that address the application's needs, considering data modeling and consistency across operations."
       },
       "codeQuality": {
         "tag": "RELIABILITY",
-        "title": "Code Quality",
-        "description": "I have applied strong typing, data validation, and error handling in my projects, aiming for code that is more consistent, predictable, and easier to test."
+        "title": "Quality and Reliability",
+        "description": "I aim to build more reliable applications through validation, appropriate error handling, and testing, improving these practices as I continue developing my projects."
       }
     }
   },
