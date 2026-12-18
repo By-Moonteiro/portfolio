@@ -150,10 +150,10 @@ export default async function Home() {
         title: tProjects("ecommerceApi.title"),
         description: tProjects("ecommerceApi.description"),
         highlights: [
-          tProjects("ecommerceApi.highlights.management"),
-          tProjects("ecommerceApi.highlights.orders"),
+          tProjects("ecommerceApi.highlights.architecture"),
           tProjects("ecommerceApi.highlights.authentication"),
-          tProjects("ecommerceApi.highlights.documentation"),
+          tProjects("ecommerceApi.highlights.orders"),
+          tProjects("ecommerceApi.highlights.consistency"),
         ],
       },
     },
@@ -233,8 +233,8 @@ export default async function Home() {
         categories={{
           backend: tSkills("categories.backend"),
           frontend: tSkills("categories.frontend"),
+          data: tSkills("categories.data"),
           infra: tSkills("categories.infra"),
-          tools: tSkills("categories.tools"),
         }}
       />
       <About
@@ -258,10 +258,10 @@ export default async function Home() {
               title: tAbout("pillars.modularArchitecture.title"),
               description: tAbout("pillars.modularArchitecture.description"),
             },
-            fullStackDevelopment: {
-              tag: tAbout("pillars.fullStackDevelopment.tag"),
-              title: tAbout("pillars.fullStackDevelopment.title"),
-              description: tAbout("pillars.fullStackDevelopment.description"),
+            businessRulesAndData: {
+              tag: tAbout("pillars.businessRulesAndData.tag"),
+              title: tAbout("pillars.businessRulesAndData.title"),
+              description: tAbout("pillars.businessRulesAndData.description"),
             },
             codeQuality: {
               tag: tAbout("pillars.codeQuality.tag"),
@@ -280,6 +280,7 @@ export default async function Home() {
         copyEmail={tContact("copyEmail")}
         emailCopied={tContact("emailCopied")}
         emailCopyFailed={tContact("emailCopyFailed")}
+        sendEmail={tContact("sendEmail")}
         downloadCV={tContact("downloadCV")}
       />
       <Footer />

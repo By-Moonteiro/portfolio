@@ -1,4 +1,4 @@
-import { GraduationCap } from "lucide-react";
+import { ExternalLink, GraduationCap } from "lucide-react";
 import {
   developmentCourses,
   featuredCertificates,
@@ -279,11 +279,18 @@ export default function DevelopmentCards({
                       {copy.certifications.provider}
                     </span>
                   </span>
-                  <span
-                    className="text-xs font-medium"
-                    style={{ color: "var(--foreground)" }}
-                  >
-                    {copy.certifications.certificates[certificate.id].title}
+                  <span className="flex items-start justify-between gap-2">
+                    <span
+                      className="min-w-0 text-xs font-medium"
+                      style={{ color: "var(--foreground)" }}
+                    >
+                      {copy.certifications.certificates[certificate.id].title}
+                    </span>
+                    <ExternalLink
+                      aria-hidden="true"
+                      className="mt-0.5 size-3.5 shrink-0"
+                      style={{ color: "var(--foreground)", opacity: 0.75 }}
+                    />
                   </span>
                 </a>
               </li>

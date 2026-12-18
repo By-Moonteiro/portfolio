@@ -55,7 +55,7 @@ export default function Hero({
           {...fadeUp(0)}
           style={{
             fontFamily: "var(--font-syne)",
-            fontSize: "clamp(2rem, 5vw, 3.5rem)",
+            fontSize: "clamp(1.8rem, 4.4vw, 3rem)",
             fontWeight: 800,
             lineHeight: 1,
             letterSpacing: "-0.02em",
@@ -94,7 +94,7 @@ export default function Hero({
         {/* Descrição curta */}
         <motion.p
           {...fadeUp(0.4)}
-          className="font-mono text-sm max-w-md leading-relaxed"
+          className="font-mono text-sm max-w-xl leading-relaxed"
           style={{ color: "var(--foreground-muted)" }}
         >
           {description}

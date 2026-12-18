@@ -4,7 +4,7 @@ import { motion, easeOut } from "framer-motion";
 
 const pillarKeys = [
   "modularArchitecture",
-  "fullStackDevelopment",
+  "businessRulesAndData",
   "codeQuality",
 ] as const;
 

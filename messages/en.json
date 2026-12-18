@@ -1,8 +1,10 @@
 {
   "hero": {
     "title": "Moonteiro",
-    "role": "Backend & Full Stack Developer",
-    "description": "I build web applications by integrating interfaces, APIs, and databases, with stronger familiarity in backend development and a focus on code organization and quality.",
+    "role": "Node.js Backend Engineer",
+    "description": "Software developer focused on Node.js and TypeScript. Interested in application architecture, REST APIs, data modeling, and business rules, applying this knowledge to build well-structured and reliable solutions.",
+    "metaTitle": "Moonteiro | Backend Developer with Node.js and NestJS",
+    "metaDescription": "Backend developer focused on Node.js, TypeScript, and NestJS. Explore projects involving REST APIs, application architecture, and business rules.",
     "downloadCV": "Download CV",
     "viewProjects": "View Projects"
   },
@@ -13,49 +15,50 @@
     },
     "objective": {
       "label": "PROFESSIONAL OBJECTIVE",
-      "body": "I am seeking internship or junior opportunities in Backend or Full-Stack development. I am more familiar with backend and want to contribute to building complete applications, collaborate with teams, and continue growing professionally."
+      "body": "I am seeking my first internship or junior-level opportunity focused on backend development. Through my studies and projects, I have been building APIs and backend applications while deepening my knowledge of software architecture, business rules, and software engineering."
     },
     "profile": {
       "education": "Education: Software Engineering · UNINTER",
-      "languages": "Languages: Portuguese (Native), English (Basic)",
-      "focus": "Focus: Building complete applications and continuing to grow"
+      "languages": "Languages: Portuguese (Native), English (A2)",
+      "focus": "Focus: Backend development and continuous growth in software engineering"
     },
     "pillars": {
       "modularArchitecture": {
-        "tag": "CODE STRUCTURE",
-        "title": "Modular Architecture",
-        "description": "I aim to organize applications into modules and separate responsibilities across layers, using structures that make the code easier to maintain and understand."
+        "tag": "APPLICATION STRUCTURE",
+        "title": "Architecture and Organization",
+        "description": "I aim to organize applications clearly, separating responsibilities and using modules to make the code easier to understand and maintain."
       },
-      "fullStackDevelopment": {
-        "tag": "FULL-STACK INTEGRATION",
-        "title": "Full-Stack Development",
-        "description": "I build projects that connect interfaces, APIs, and relational databases, seeking to understand and integrate the different parts of an application."
+      "businessRulesAndData": {
+        "tag": "LOGIC AND PERSISTENCE",
+        "title": "Business Rules and Data",
+        "description": "I seek to understand domain problems and develop business rules that address the application's needs, considering data modeling and consistency across operations."
       },
       "codeQuality": {
         "tag": "RELIABILITY",
-        "title": "Code Quality",
-        "description": "I have applied strong typing, data validation, and error handling in my projects, aiming for code that is more consistent, predictable, and easier to test."
+        "title": "Quality and Reliability",
+        "description": "I aim to build more reliable applications through validation, appropriate error handling, and testing, improving these practices as I continue developing my projects."
       }
     }
   },
   "contact": {
     "title": "CONTACT",
     "heading": "Let's build something together.",
-    "subheading": "I am seeking my first opportunity in Full-Stack development. I am more familiar with backend and want to help build complete applications, collaborate with teams, and continue growing professionally.",
+    "subheading": "I am seeking my first opportunity in Backend development. I have been focusing my studies and projects on building APIs and backend applications while expanding my knowledge in other areas of software development. I hope to contribute to a team and continue growing professionally.",
     "availability": "Open to opportunities · internship / junior roles",
     "copyEmail": "Copy email",
     "emailCopied": "Email copied",
     "emailCopyFailed": "Copy failed",
+    "sendEmail": "Send email",
     "downloadCV": "Download CV"
   },
   "skills": {
     "title": "SKILLS",
     "hint": "drag to rotate",
     "categories": {
-      "backend": "Backend",
+      "backend": "Backend & APIs",
       "frontend": "Frontend",
-      "infra": "Infra & deploy",
-      "tools": "Tools"
+      "data": "Data & ORM",
+      "infra": "Infrastructure & Quality"
     }
   },
   "experience": {
@@ -115,7 +118,7 @@
       "category": "CERTIFICATIONS",
       "count": "02 COMPLETED",
       "title": "Completed Certifications",
-      "description": "Completed certifications and courses that represent acquired knowledge and relevant skills in my ongoing development in web development.",
+      "description": "Certifications and completed courses that represent acquired knowledge and relevant skills for my growth as a software developer.",
       "completed": "Completed",
       "provider": "Origamid",
       "certificates": {
@@ -163,7 +166,7 @@
     "section": {
       "eyebrow": "PROJECTS",
       "title": "Featured projects",
-      "count": "02 FULL-STACK & API PROJECTS",
+      "count": "02 PROJECTS",
       "note": "REAL IMPLEMENTATIONS",
       "technologies": "Technologies"
     },
@@ -240,12 +243,12 @@
       "category": "REST BACKEND API",
       "type": "NESTJS + POSTGRESQL",
       "title": "E-commerce API",
-      "description": "A REST API for managing users, categories, products, and orders.",
+      "description": "REST API for catalog and order management, featuring JWT authentication and role-based access control.",
       "highlights": {
-        "management": "Create, retrieve, update, and delete users, categories, and products.",
-        "orders": "Create and retrieve orders, with stock updates and cancellation.",
-        "authentication": "JWT authentication and data validation with Zod.",
-        "documentation": "Interactive documentation with OpenAPI and Scalar."
+        "architecture": "Domain-based modules with separated responsibilities.",
+        "authentication": "JWT, global Guards, and distinct CUSTOMER and ADMIN permissions.",
+        "orders": "Order creation and cancellation with stock updates.",
+        "consistency": "Transactions and conditional updates protect stock integrity."
       },
       "preview": {
         "routeListLabel": "EXISTING ROUTES",
@@ -277,59 +280,85 @@
   "ecommerce": {
     "back": "back to portfolio",
     "status": "Completed",
-    "description": "E-commerce REST API built as a learning and portfolio project, focused on backend organization, data validation, and relational persistence.",
+    "metaTitle": "E-commerce Backend API with NestJS | Moonteiro",
+    "metaDescription": "Backend REST API for catalog and order management, with JWT authentication, role-based access control, and server-side stock rules.",
+    "description": "Backend API for a purchasing workflow that connects profiles, catalog, and orders, enforcing authentication, authorization, and stock rules on the server.",
     "repo": "Repository",
     "docs": "API documentation",
-    "problem": "The problem",
-    "problemDesc": "An e-commerce workflow needs to keep users, catalog, orders, and stock consistent. This API brings these operations together through organized endpoints and applies core rules on the server instead of trusting values sent by the client.",
-    "what": "What it is",
-    "whatDesc": "A REST API built with NestJS and Fastify, using PostgreSQL for persistence and Prisma for data access. Modules are separated by domain, and services depend on repository contracts to keep business logic separate from persistence implementation.",
-    "features": "Features",
-    "featureItems": [
-      "CRUD for users, categories, and products",
-      "Filter products by category and partial name",
-      "Create and retrieve orders, with optional user filtering",
-      "Server-side total calculation and unit-price snapshot at purchase time",
-      "Stock deduction when creating an order and restoration on cancellation",
-      "Data and environment validation with Zod",
-      "JWT Access Token authentication, global route protection with AuthGuard, and explicit definition of public routes",
-      "Password hashing with Argon2 and global exception handling"
-    ],
+    "stack": {
+      "api": "API",
+      "data": "Data",
+      "security": "Security",
+      "tooling": "Quality and tooling"
+    },
+    "overview": "Overview",
+    "overviewDesc": "A backend learning project modeling an online store's core flow: sign-up and self-service profiles, product and category management, and orders tied to the authenticated account. Business rules run on the server, without trusting identifiers or values supplied by the client.",
     "architecture": "Architecture",
-    "architectureDesc": "The application is organized into domain modules and uses the Repository pattern to separate services from persistence. Order operations use transactions to keep order and stock data consistent.",
-    "flow": "Controller → Service → Abstract Repository → Prisma Repository → PostgreSQL",
-    "limitations": "Current scope",
-    "limitationsDesc": "Authentication uses a JWT Access Token. There is no Refresh Token implementation or role- or permission-based access control (authorization).",
+    "architectureDesc": "User, category, product, and order modules separate the domain. Controllers handle HTTP, Services apply business rules, and depend on Repository contracts injected by NestJS; Prisma implementations encapsulate database access through PrismaService.",
+    "flow": "HTTP → Controller → Service → Repository contract → Prisma Repository → PrismaService → PostgreSQL",
+    "authentication": "Authentication and authorization",
+    "securityItems": [
+      "Login verifies passwords with Argon2 and issues a JWT Access Token; there is no Refresh Token.",
+      "AuthGuard and RolesGuard are registered globally. POST /users and POST /auth/login are public; all other routes require a valid token.",
+      "CUSTOMER is the default role; ADMIN has administrative permissions. Catalog reads require authentication, but not the ADMIN role.",
+      "Creating, updating, and deleting products or categories requires ADMIN. Each user manages only their own profile and accesses only their own orders."
+    ],
     "endpoints": "Key endpoints",
-    "endpointsDesc": "Main operations available in the API, grouped by resource. Check the interactive documentation for parameters and response formats.",
+    "endpointsDesc": "Sign-up and login are public; all other endpoints require a Bearer Access Token. Catalog reads accept any authenticated role; writes are administrative.",
     "endpointGroups": [
       {
         "name": "Authentication",
-        "routes": "POST /auth/login"
+        "routes": "POST /auth/login (public)"
       },
       {
-        "name": "Users",
-        "routes": "POST /users · GET /users · GET /users/:id · PUT /users/:id · DELETE /users/:id"
+        "name": "Sign-up and profile",
+        "routes": "POST /users (public) · GET /users/me · PUT /users/me · DELETE /users/me"
       },
       {
         "name": "Categories",
-        "routes": "POST /categories · GET /categories · GET /categories/:id · PATCH /categories/:id · DELETE /categories/:id"
+        "routes": "GET /categories · GET /categories/:id (JWT) · POST /categories · PATCH /categories/:id · DELETE /categories/:id (ADMIN)"
       },
       {
         "name": "Products",
-        "routes": "POST /products · GET /products · GET /products/:id · PATCH /products/:id · DELETE /products/:id"
+        "routes": "GET /products · GET /products/:id (JWT) · POST /products · PATCH /products/:id · DELETE /products/:id (ADMIN)"
       },
       {
         "name": "Orders",
-        "routes": "POST /orders · GET /orders · GET /orders/:id · PATCH /orders/:id/cancel"
+        "routes": "POST /orders · GET /orders · GET /orders/:id · PATCH /orders/:id/cancel (JWT; own orders)"
       }
     ],
-    "rules": "Business rules",
-    "rulesDesc": "Order totals are calculated on the server, unit prices are preserved at purchase time, and stock changes are handled within transactions. Stock is restored only when an order is successfully cancelled, preventing duplicate restocking."
+    "orders": "Orders and business rules",
+    "orderItems": [
+      "POST /orders accepts items containing productId and quantity. userId comes from the authenticated token, not the request body.",
+      "The API loads current prices, calculates the total, and records the applied unit price for each item.",
+      "Listing and lookup are scoped to the owner. Cancellation also requires the order to belong to that user and have PENDING status."
+    ],
+    "consistency": "Stock and consistency",
+    "consistencyItems": [
+      "Order creation and cancellation apply order and stock changes in Prisma transactions.",
+      "Stock deduction is conditional and atomic: it only decrements when available stock covers the quantity. Insufficient stock aborts the transaction and rolls back earlier changes.",
+      "Cancellation updates only an owned PENDING order and restores stock in the same transaction; a repeated attempt cannot restock it again."
+    ],
+    "quality": "Quality and documentation",
+    "qualityItems": [
+      "16 unit tests with Vitest; test coverage is partial.",
+      "GitHub Actions checks formatting, lint, types, tests, and build on pushes and pull requests to main.",
+      "Docker Compose starts PostgreSQL for local development.",
+      "Rate limiting: up to 100 requests per minute across the API and 5 for login; counters are in memory and are not shared across instances.",
+      "OpenAPI/Swagger documentation with a Scalar interface is available at /docs."
+    ]
   },
   "bookshelf": {
     "back": "back to portfolio",
     "status": "Completed",
+    "metaTitle": "Bookshelf | Reading List Application | Moonteiro",
+    "metaDescription": "Reading-list application with a Next.js interface integrated with a NestJS REST API to organize books and track reading progress.",
+    "stack": {
+      "frontend": "Frontend",
+      "backendApi": "Backend & API",
+      "dataValidation": "Data & validation",
+      "toolsDocumentation": "Tools & documentation"
+    },
     "description": "Full Stack application for managing a personal reading list, allowing users to add books, track reading progress, and record ratings.",
     "objective": "Project Goal",
     "objectiveDesc": "The project was developed to deepen frontend development knowledge, particularly with React and Next.js, while gaining practical experience integrating independent applications. It also involved working with HTTP communication, form management, data validation, and frontend-backend integration.",

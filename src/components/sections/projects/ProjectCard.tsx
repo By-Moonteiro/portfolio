@@ -37,21 +37,24 @@ export default function ProjectCard({
   const informationOrder = index % 2 === 0 ? "lg:order-1" : "lg:order-2";
   const identityOrder = index % 2 === 0 ? "order-2" : "order-1";
   const statusOrder = index % 2 === 0 ? "order-1" : "order-2";
+  const visibleHighlights =
+    project.slug === "ecommerce"
+      ? project.highlights
+      : project.highlights.slice(0, 3);
 
   return (
     <motion.article
       variants={cardVariants}
       aria-labelledby={`${project.slug}-title`}
-      className="grid min-w-0 grid-cols-1 gap-6 rounded-sm p-4 transition-all duration-300 sm:p-6 lg:grid-cols-12 lg:gap-8 lg:p-8"
+      className="project-card isolate grid min-w-0 grid-cols-1 gap-6 rounded-sm p-4 transition-all duration-300 sm:p-6 lg:grid-cols-12 lg:gap-8 lg:p-8"
       style={{
         border: "1px solid var(--border)",
-        borderLeft: "2px solid var(--accent)",
+        borderTopColor: "rgba(240,240,240,0.12)",
         backgroundColor: "rgba(255,255,255,0.02)",
       }}
       whileHover={{
-        scale: 1.01,
-        backgroundColor: "rgba(167,139,250,0.04)",
-        boxShadow: "0 0 30px rgba(167,139,250,0.06)",
+        scale: 1.005,
+        backgroundColor: "rgba(167,139,250,0.025)",
       }}
     >
       <div
@@ -136,7 +139,7 @@ export default function ProjectCard({
           </div>
 
           <ul className="flex flex-col gap-2 text-sm leading-relaxed">
-            {project.highlights.slice(0, 3).map((highlight) => (
+            {visibleHighlights.map((highlight) => (
               <li
                 key={highlight}
                 className="flex min-w-0 items-start gap-2.5"

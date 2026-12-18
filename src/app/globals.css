@@ -32,6 +32,30 @@ body {
   font-family: var(--font-syne);
 }
 
+.project-card {
+  position: relative;
+}
+
+.project-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: inherit;
+  background: #1b1920;
+  content: "";
+  clip-path: polygon(
+    0 100%,
+    100% 100%,
+    100% 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) calc(100% - 6px),
+    0 calc(100% - 6px)
+  );
+  pointer-events: none;
+  transform: translate(6px, 6px);
+}
+
 * {
   box-sizing: border-box;
 }
