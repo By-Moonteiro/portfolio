@@ -13,20 +13,28 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.5, ease: easeOut, delay },
 });
 
-const stack = [
-  "Next.js 16",
-  "React 19",
-  "TypeScript",
-  "Tailwind CSS 4",
-  "shadcn/ui",
-  "React Hook Form",
-  "Zod 4",
-  "Axios",
-  "NestJS 12",
-  "Fastify",
-  "Prisma 7",
-  "PostgreSQL 18",
-  "Docker Compose",
+const stackGroups = [
+  {
+    label: "stack.frontend",
+    items: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "React Hook Form",
+      "Axios",
+    ],
+  },
+  { label: "stack.backendApi", items: ["NestJS", "Fastify"] },
+  {
+    label: "stack.dataValidation",
+    items: ["Prisma", "PostgreSQL", "Zod"],
+  },
+  {
+    label: "stack.toolsDocumentation",
+    items: ["Docker Compose", "Swagger", "Scalar", "pnpm"],
+  },
 ];
 
 export default function BookshelfProjectPage() {
@@ -130,19 +138,31 @@ export default function BookshelfProjectPage() {
             {t("description")}
           </motion.p>
 
-          <motion.div {...fadeUp(0.6)} className="flex flex-wrap gap-2">
-            {stack.map((tech) => (
-              <span
-                key={tech}
-                className="font-mono text-xs px-2 py-0.5 rounded-sm"
-                style={{
-                  color: "#c4b5fd",
-                  border: "1px solid rgba(167,139,250,0.4)",
-                  boxShadow: "0 0 6px rgba(167,139,250,0.15)",
-                }}
-              >
-                {tech}
-              </span>
+          <motion.div {...fadeUp(0.6)} className="flex flex-col gap-3">
+            {stackGroups.map((group) => (
+              <div key={group.label} className="flex items-start gap-3">
+                <span
+                  className="w-28 shrink-0 pt-1 font-mono text-[10px] uppercase"
+                  style={{ color: "var(--foreground-muted)" }}
+                >
+                  {t(group.label)}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-xs px-2 py-0.5 rounded-sm"
+                      style={{
+                        color: "#c4b5fd",
+                        border: "1px solid rgba(167,139,250,0.4)",
+                        boxShadow: "0 0 6px rgba(167,139,250,0.15)",
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </motion.div>
         </div>

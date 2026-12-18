@@ -347,6 +347,14 @@
   "bookshelf": {
     "back": "voltar ao portfólio",
     "status": "Concluído",
+    "metaTitle": "Bookshelf | Aplicação de Lista de Leitura | Moonteiro",
+    "metaDescription": "Aplicação de leitura com interface em Next.js integrada a uma API REST em NestJS para organizar livros e acompanhar o progresso de leitura.",
+    "stack": {
+      "frontend": "Frontend",
+      "backendApi": "Backend e API",
+      "dataValidation": "Dados e validação",
+      "toolsDocumentation": "Ferramentas e documentação"
+    },
     "description": "Aplicação Full Stack para gerenciamento de uma lista de leitura pessoal, permitindo cadastrar livros, acompanhar o progresso de leitura e registrar avaliações.",
     "objective": "Objetivo do projeto",
     "objectiveDesc": "O projeto foi desenvolvido com o objetivo de aprofundar os conhecimentos em desenvolvimento frontend, especialmente com React e Next.js, além de praticar a integração entre aplicações independentes. A proposta também envolveu trabalhar com comunicação HTTP, gerenciamento de formulários, validação de dados e integração entre frontend e backend.",
